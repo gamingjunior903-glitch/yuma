@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      position: relative;
+    }
+    .card {
+      position: relative;
+      background: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      max-width: 360px;
+      width: 90%;
+      z-index: 10;
+    }
+    h1 {
+      margin-top: 0;
+      color: #ff4d6d;
+      font-size: 1.8rem;
+    }
+    .gif {
+      width: 200px;
+      height: auto;
+      margin: 1rem auto 1.5rem;
+      border-radius: 16px;
+    }
+    .buttons {
+      position: relative;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      height: 50px;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.4rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, left 0.3s ease, top 0.3s ease;
+      position: relative;
+    }
+    #yesBtn {
+      background: #ff4d6d;
+      color: #fff;
+      transform-origin: center;
+    }
+    #noBtn {
+      background: #f1f1f1;
+      color: #333;
+    }
+    #message {
+      margin-top: 1.2rem;
+      font-size: 1.1rem;
+      color: #444;
+      min-height: 1.5em;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      clip-path: polygon(50% 0%, 61% 15%, 75% 15%, 80% 25%, 50% 100%, 20% 25%, 25% 15%, 39% 15%);
+      animation: float 4s linear forwards;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>Nayuma 💕<br>Will you be my Valentine? 💘</h1>
+
+    <img class="gif" src="https://media.giphy.com/media/3ohs7KViF6rA4aan5u/giphy.gif" alt="Shinchan gif" />
+
+    <div class="buttons" id="btnArea">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="message"></div>
+
+    <!-- Shinchan panic voice -->
+    <audio id="shinchanNoSound" preload="auto">
+      <source src="https://www.myinstants.com/media/sounds/shinchan-no.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+    const card = document.getElementById('card');
+    const btnArea = document.getElementById('btnArea');
+    const sound = document.getElementById('shinchanNoSound');
+
+    let yesScale = 1;
+    const playfulTexts = [
+      'Nayumaaaaaa 😭💖',
+      'Areee Nayumaaaa 🥺',
+      'Shinchan panic!!! Nayumaaaa 😱',
+      'Please naa Nayumaaa 🌸',
+      'Hehehe Nayumaaaa 💓'
+    ];
+
+    function moveNoButton() {
+      const areaRect = btnArea.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = areaRect.width - btnRect.width - 10;
+      const maxY = areaRect.height - btnRect.height - 10;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    function playNoSound() {
+      sound.currentTime = 0;
+      sound.play().catch(() => {});
+    }
+
+    function onNoInteract() {
+      playNoSound();
+      moveNoButton();
+      yesScale = Math.min(yesScale + 0.15, 2); // max scale 2
+      yesBtn.style.transform = `scale(${yesScale})`;
+      const randomText = playfulTexts[Math.floor(Math.random() * playfulTexts.length)];
+      message.textContent = randomText;
+    }
+
+    // For mouse hover
+    noBtn.addEventListener('mouseenter', onNoInteract);
+    // For touch devices
+    noBtn.addEventListener('touchstart', onNoInteract);
+
+    yesBtn.addEventListener('click', () => {
+      card.innerHTML = `
+        <h1>Yayyyy Nayuma! 💖💖💖</h1>
+        <img class="gif" src="https://media.giphy.com/media/l0MYB8Ory7Hqefo9a/giphy.gif" alt="Shinchan love gif" />
+        <p style="font-size:1.15rem; color:#444; margin-top:0.5rem;">
+          Thank you for choosing me, Nayuma 🌷<br>
+          I promise to make you smile, support you always,<br>
+          and choose you every single day 💑
+        </p>
+        <p style="font-size:1.3rem; color:#ff4d6d; margin-top:0.5rem;">
+          Happy Valentine’s Day ❤️
+        </p>
+      `;
+    });
+
+    moveNoButton();
+
+    // Create floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = window.innerHeight + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
